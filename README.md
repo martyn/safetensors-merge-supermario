@@ -21,6 +21,14 @@ Combine capabilities from multiple models. Works with:
 
 ## Usage
 
+Install the dependencies with Python 3.12 or newer:
+
+```
+pip install -r requirements.txt
+```
+
+Then merge two models:
+
 ```
 python3 merge.py -p [weight drop probability] -lambda [scaling factor] [base_safetensors_model_file_or_folder] [model_to_merge] [output_path]
 ```
