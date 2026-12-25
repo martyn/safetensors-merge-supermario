@@ -91,9 +91,7 @@ def download_repo(repo_name, path, dry_run=False):
             hf_hub_download(
                 repo_id=repo_name, 
                 filename=file_path, 
-                cache_dir=path,
-                local_dir=path,  # Store directly in the target directory
-                local_dir_use_symlinks=False  # Ensure symlinks are not used
+                local_dir=path  # Store real files directly in the target directory
             )
 
         print(f"Repository {repo_name} downloaded successfully to {path}.")
