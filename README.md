@@ -41,7 +41,7 @@ python3 merge.py -p 0.13 -lambda 3.0 sdxl_base.safetensors sd_xl_turbo_1.0_fp16.
 
 Note: This also works with arguments reversed.
 
-`.bin` files are loaded in PyTorch's weights-only mode. A file with other pickled Python objects, or one in the format from before PyTorch 1.6, is refused. Convert such a model to `.safetensors` first. `hf_merge.py` prints the error and goes on without that model.
+`.bin` files are loaded in PyTorch's weights-only mode. A file with other pickled Python objects, or one in the format from before PyTorch 1.6, is refused. Convert such a model to `.safetensors` first. `hf_merge.py` stops at such a file.
 
 ## Models
 

@@ -1,4 +1,5 @@
 from pathlib import Path
+from pickle import UnpicklingError
 from time import sleep
 from tqdm import tqdm
 import argparse
@@ -64,6 +65,8 @@ def do_merge(tensor_map, staging_path, p, lambda_val, dry_run=False):
             print(f"Merge operation for {staging_path}")
             tensor_map = merge.merge_folder(tensor_map, staging_path, p, lambda_val)
             print("Merge operation completed successfully.")
+        except UnpicklingError:
+            raise  # PyTorch refused a .bin file, going on would leave this model out of the result
         except Exception as e:
             print(f"Error during merge operation: {e}")
     return tensor_map
