@@ -21,6 +21,14 @@ Combine capabilities from multiple models. Works with:
 
 ## Usage
 
+Install the dependencies on Linux with Python 3.12 or newer. The pinned list includes the CUDA packages of PyTorch, which exist only for Linux:
+
+```
+pip install -r requirements.txt
+```
+
+Then merge two models:
+
 ```
 python3 merge.py -p [weight drop probability] -lambda [scaling factor] [base_safetensors_model_file_or_folder] [model_to_merge] [output_path]
 ```
@@ -32,6 +40,8 @@ python3 merge.py -p 0.13 -lambda 3.0 sdxl_base.safetensors sd_xl_turbo_1.0_fp16.
 ```
 
 Note: This also works with arguments reversed.
+
+`.bin` files are loaded in PyTorch's weights-only mode. A file with other pickled Python objects, or one in the format from before PyTorch 1.6, is refused. Convert such a model to `.safetensors` first. `hf_merge.py` stops at such a file.
 
 ## Models
 
