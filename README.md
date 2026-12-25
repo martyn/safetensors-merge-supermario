@@ -21,7 +21,7 @@ Combine capabilities from multiple models. Works with:
 
 ## Usage
 
-Install the dependencies with Python 3.12 or newer:
+Install the dependencies on Linux with Python 3.12 or newer. The pinned list includes the CUDA packages of PyTorch, which exist only for Linux:
 
 ```
 pip install -r requirements.txt
